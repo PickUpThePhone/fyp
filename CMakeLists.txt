@@ -4,3 +4,4 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(fyp)
 
 target_sources(app PRIVATE src/main.c)
+target_sources(app PRIVATE src/lmx2581.c)  # temporarily excluded while pins are hi-Z

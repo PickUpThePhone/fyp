@@ -1,0 +1,62 @@
+// &lfxo {
+// 	load-capacitance-femtofarad = <9000>;
+// };
+/* Application overlay for LMX2581 uWire GPIOs on Port 1 */
+/ {
+
+
+	lmx2581: lmx2581 {
+		/* P1.00 -> DATA, P1.01 -> CE, P1.02 -> LE, P1.03 -> CLK */
+		compatible = "gpio-leds";
+		lmx_data: lmx_data {
+			gpios = <&gpio1 0 0>;
+		};
+		lmx_ce: lmx_ce {
+			gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+		};
+		lmx_le: lmx_le {
+			gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+		};
+		lmx_clk: lmx_clk {
+			gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;
+		};
+		lmx_busy: lmx_busy {
+			gpios = <&gpio2 5 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	aliases {
+		lmx-data = &lmx_data;
+		lmx-ce   = &lmx_ce;
+		lmx-le   = &lmx_le;
+		lmx-clk  = &lmx_clk;
+		lmx-busy = &lmx_busy;
+	};
+
+	// zephyr,user {
+	// 	data-gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+	// 	ce-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+	// 	le-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+	// 	clk-gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;
+	// 	busy-gpios = <&gpio2 5 GPIO_ACTIVE_HIGH>;
+	// };
+};
+
+/* Ensure the used GPIO controllers are enabled */
+&gpio1 {
+	status = "okay";
+};
+
+/* If your board provides a Port 2, keep this; otherwise change busy-gpios above to a valid port */
+&gpio2 {
+	status = "okay";
+};
+
+&cpuapp_systick {
+	status = "okay";
+};
+
+&spi00 {
+	status = "disabled";
+};
+
